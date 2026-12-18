@@ -1,0 +1,5 @@
+one-sided mass, J0, ell, H_* 9.58e-05 1.01334367891e-07 0.000989201426983 9.95136635544e-11
+H_c(0), Q'(0)/i, arc radius 0.453485386037 -0.489961488673 4.904189624
+physical saving, required, margin 4.31889299826e-11 4.3065e-11 1.23929982627e-13
+D, absolute improvement in base 2.15e-11 1.41415094047e-11
+All density comparisons passed.

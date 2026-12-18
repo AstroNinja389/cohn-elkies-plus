@@ -1,0 +1,4 @@
+join 4.3 sine coefficient 64.91949817738373 cost/depth 254.66799648047524
+join 5.3 sine coefficient 3.2291168670253643 cost/depth 73.09267717832425
+J0 1.013343678908744e-07
+All one-rectangle checks passed.

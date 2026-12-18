@@ -1,0 +1,13 @@
+Mathlib 0c200c9b54fe785fbaeea52be8f47c60245788bc
+Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+Checking Quantitative.lean SHA256 26e61a1e989349d3f332cf6a98649849f27063a31d78510e007c9d1d746d04cb
+Quantitative.scale_bounds [Classical.choice, Quot.sound, propext]
+Quantitative.gain_bounds [Classical.choice, Quot.sound, propext]
+Quantitative.final_comparison [Classical.choice, Quot.sound, propext]
+Quantitative.poisson_exponent [Classical.choice, Quot.sound, propext]
+Quantitative.eventual_density [Classical.choice, Quot.sound, propext]
+Quantitative.eventual_root_bound [Classical.choice, Quot.sound, propext]
+Quantitative.absolute_bound [Classical.choice, Quot.sound, propext]
+Quantitative.relative_bound [Classical.choice, Quot.sound, propext]
+Quantitative.conditional_bounds [Classical.choice, Quot.sound, propext]
+Passed: 1 modules, 9 axiom reports.
