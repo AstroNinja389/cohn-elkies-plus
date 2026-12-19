@@ -6,7 +6,7 @@ $$
 \Delta_n \le e^{-cn}\,\mathrm{LP}_n .
 $$
 
-The strongest version of the argument, in *A four-point bound for high-dimensional sphere packing*, gives the proposed estimate
+The quantitative paper, *A four-point bound for high-dimensional sphere packing*, proves the estimate
 
 $$
 \limsup_{n\to\infty}\left(\frac{\Delta_n}{\mathrm{LP}_n}\right)^{1/n}
@@ -17,15 +17,15 @@ This implies the first inequality for every fixed $0<c<D$. By [OpenAI, Chapter 1
 
 ## What is verified
 
-**The formalization is partial.** The repository contains machine-checked parts of two research drafts. Neither full packing theorem has been formalized.
+**Lean verifies the full quantitative theorem.** [Quantitative.four_point_bound](lean/StrongTheorem.lean) gives both limiting inequalities. The same file proves the eventual exponential improvement for every fixed $0<c<D$. The separate argument in the short paper is partially formalized.
 
 | Material | Scope | Replay |
 | --- | --- | --- |
 | [Short paper](lean/README.md) | Finite inequalities concerning the oscillatory sum, Gaussian integrals, projections, counting and the Fourier tail | [58 axiom reports](reports/lean-short.txt) |
-| [Quantitative argument](lean/Quantitative.lean) | The strict numerical comparison and the deduction of both asymptotic bounds from explicit hypotheses | [9 axiom reports](reports/lean-quantitative.txt) |
+| [Quantitative argument](lean/README.md#quantitative-paper) | Both bounds for arbitrary packings, including the comparison with the unrestricted Cohn–Elkies program | [903 axiom reports across 472 modules](reports/lean-quantitative.txt) |
 | [Numerical checks](numerical/README.md) | Rational interval estimates for the four-point comparison, contour deformation and density bound | [Geometry](reports/geometry.txt), [rectangle](reports/rectangle.txt), [density](reports/density.txt) |
 
-The main Lean statement for the quantitative paper is `Quantitative.conditional_bounds`. In particular, it takes the two asymptotic estimates for the Fourier integral and its transform as hypotheses. The numerical scripts check scalar inequalities used to derive those estimates. They do not establish the contour arguments, the external spherical code estimates or the limits over packings.
+[StrongAbsoluteTheorem.lean](lean/StrongAbsoluteTheorem.lean) proves the density bound using the four-point estimate, the contour argument and the spherical kernels. [StrongTheorem.lean](lean/StrongTheorem.lean) combines it with the root limit of the Cohn–Elkies program. The [source notes](lean/UPSTREAM.md) describe the adaptations of OpenAI’s proofs of the spherical matrix construction and the linear programming asymptotic. The Lean proof checks the numerical inequalities internally. It does not depend on the Python calculations.
 
 ## Reproducing the checks
 
@@ -40,7 +40,9 @@ python -B numerical/single_contour_density_20261218.py
 For the Lean replay, use Lean 4.37.0-rc2, Git and an existing Lake project with [Mathlib at revision 0c200c9](https://github.com/leanprover-community/mathlib4/tree/0c200c9b54fe785fbaeea52be8f47c60245788bc) built in its `.lake/packages/mathlib` directory. Supply the absolute paths to that project and the matching Lean executable.
 
 ~~~sh
-python -B check_lean.py --lean /path/to/bin/lean --mathlib-project /path/to/project
+python -B check_lean.py --part quantitative --jobs 4 --lean /path/to/bin/lean --mathlib-project /path/to/project
 ~~~
 
-Pass `--part short` or `--part quantitative` to check either group separately. The script checks the toolchain version and Mathlib revision, rebuilds the local modules in an empty temporary directory, and examines the axiom reports. It does not fetch dependencies. All reported dependencies in the recorded runs belong to the standard Lean axioms of propositional extensionality, classical choice and soundness of quotients.
+Omit `--jobs 4` to run serially. Use `--part short` to check the separate modules for the short paper or omit `--part` to run both groups. The script checks the toolchain version and Mathlib revision, rebuilds the local modules in an empty temporary directory, and examines the axiom reports. It does not fetch dependencies. All reported dependencies in the recorded runs belong to the standard Lean axioms of propositional extensionality, classical choice and soundness of quotients.
+
+The SHA-256 digests in the quantitative report refer to the committed files with LF line endings. On the verification machine 38 files used CRLF. We checked the raw digests against the build, compared the inputs using Lean’s `Parser.mkInputContext`, and recorded the LF digests after confirming identical parser inputs.
