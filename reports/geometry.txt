@@ -1,5 +1,0 @@
-D at a failed angle is at least [0.021026866956369,0.021026866956369]
-Four-site comparison passed.
-Horizontal cancellation passed on 522 intervals.
-Worst margin in millionths, lower bound: 4.502728
-Spherical error endpoint checks passed.
