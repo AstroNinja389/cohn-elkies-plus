@@ -1,6 +1,6 @@
 # Guide to the Lean proof
 
-[Paper](../four-point-bound.pdf) · [Build instructions](../README.md#checking-the-proof) · [Source attribution](UPSTREAM.md)
+[Lean statement](PaperStatement.lean) · [Statement audit](PaperAudit.lean) · [Build instructions](../README.md#checking-the-proof) · [Source attribution](UPSTREAM.md)
 
 ## The statement
 
